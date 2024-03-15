@@ -1,1 +1,2 @@
-Welcome to the course-angular-2024 wiki!
+# List of workshop
+* [Create my project](first-project)
