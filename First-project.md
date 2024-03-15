@@ -1,6 +1,20 @@
 # First angular project
 
-## 1. Navigation bar of App component
+## 1. Config routing of project
+File app.routes.ts
+```
+import { Routes } from '@angular/router';
+import { LoginComponent } from './login/login.component';
+import { UserComponent } from './user/user.component';
+
+export const routes: Routes = [
+    { path: 'login', component: LoginComponent },
+    { path: 'user', component: UserComponent },
+];
+```
+
+
+## 2. Navigation bar of App component
 
 File app.component.html
 ```
