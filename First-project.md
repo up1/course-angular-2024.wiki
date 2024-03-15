@@ -1,6 +1,10 @@
 # First angular project
+## 1. Create components
+* login
+* user
 
-## 1. Config routing of project
+
+## 2. Config routing of project
 File app.routes.ts
 ```
 import { Routes } from '@angular/router';
@@ -14,7 +18,7 @@ export const routes: Routes = [
 ```
 
 
-## 2. Navigation bar of App component
+## 3. Navigation bar of App component
 
 File app.component.html
 ```
