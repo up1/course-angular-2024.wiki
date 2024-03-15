@@ -1,2 +1,2 @@
 # List of workshop
-* [Create my project](first-project)
+* [Create my project](First-project)
