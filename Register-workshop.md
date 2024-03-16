@@ -164,7 +164,7 @@ label {
 * Validation
 * Call Register API with HTTP Client
 
-Add angular form in module `app.module.ts`
+### Add angular form in module `app.module.ts`
 ```
 import { FormsModule } from '@angular/forms';
 
@@ -181,6 +181,74 @@ import { FormsModule } from '@angular/forms';
   bootstrap: [AppComponent]
 })
 ```
+
+### Mapping inputs in form with data model in component
+Create data model in component
+```
+export class RegisterComponent {
+  form: any = {
+    username: null,
+    email: null,
+    password: null
+  };
+
+  onSubmit() {
+    const { username, email, password } = this.form;
+
+    console.log('Username:', username);
+    console.log('Email:', email);
+    console.log('Password:', password);
+  }
+}
+```
+
+Binding form in HTML to data model
+```
+<form
+        name="form"
+        novalidate
+        (ngSubmit)="onSubmit()"
+      >
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input
+            type="text"
+            class="form-control"
+            name="username"
+            required
+            minlength="3"
+            maxlength="20"
+            [(ngModel)]="form.username"
+          />
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input
+            type="email"
+            class="form-control"
+            name="email"
+            required
+            email
+            [(ngModel)]="form.email"
+          />
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input
+            type="password"
+            class="form-control"
+            name="password"
+            required
+            minlength="6"
+            [(ngModel)]="form.password"
+          />
+        </div>
+        <div class="form-group">
+          <button class="btn btn-primary btn-block align-right">Sign Up</button>
+        </div>
+      </form>
+```
+
 
 ## Working with login
 * Validation
