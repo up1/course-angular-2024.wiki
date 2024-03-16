@@ -248,6 +248,20 @@ Binding form in HTML to data model
         </div>
       </form>
 ```
+### Validate data in form
+* Username
+* Email 
+* Password
+
+Example of Test cases
+| Username    | Expected error message |
+| --------    | ------- |
+| Empty/Blank| Username is required    |
+| so   | Username must be at least 3 characters     |
+| 12345678901234567899111    | Username must be at most 20 characters    |
+
+
+
 
 
 ## Working with login
