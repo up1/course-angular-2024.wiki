@@ -1,7 +1,22 @@
 # First angular project
+
+## 0. Create project
+```
+// With standalone (default in Angular 17)
+$ng new demo01
+
+// Witn module system
+$ng new demo01 --no-standalone
+```
+
 ## 1. Create components
 * login
 * user
+
+```
+$ng generate component login
+$ng generate component user
+```
 
 
 ## 2. Config routing of project
