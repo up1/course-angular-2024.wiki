@@ -374,8 +374,11 @@ Try to use from Register template (HTML)
 ```
 
 ### Testing your application ?
+* [Angular testing](https://angular.io/guide/testing)
 ```
 $ng test
+
+$ng test --no-watch --no-progress --browsers=ChromeHeadless
 ```
 
 ### Call register api to create user information
