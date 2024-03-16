@@ -1,2 +1,5 @@
 # List of workshop
 * [Create my project](First-project)
+* Working with Form
+  * [Register form](Register-workshop)
+  * [Login form](Login-workshop)
