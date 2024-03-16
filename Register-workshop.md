@@ -248,7 +248,7 @@ Binding form in HTML to data model
         </div>
       </form>
 ```
-### Validate data in form
+### [Validate data in form](https://angular.io/guide/form-validation)
 * Username
 * Email 
 * Password
