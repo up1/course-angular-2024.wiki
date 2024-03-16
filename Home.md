@@ -4,5 +4,6 @@
   * [Register form](Register-workshop)
   * [Login form](Login-workshop)
 * [Improve import](Improve-import-file)
+* [Improve with model](Improve-with-model)
 * [Use environment](Use-environment)
 * [Use guard in router](Use-guard)
