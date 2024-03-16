@@ -1,0 +1,1 @@
+# Migrate project to standalone component
