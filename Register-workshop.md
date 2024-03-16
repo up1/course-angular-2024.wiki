@@ -158,3 +158,12 @@ label {
     </div>
   </div>
 ```
+
+## Working with register
+* Validation
+* Call Register API with HTTP Client
+
+## Working with login
+* Validation
+* Call Register API with HTTP Client
+* Save data in session storage
