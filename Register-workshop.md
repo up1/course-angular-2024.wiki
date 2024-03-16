@@ -160,8 +160,27 @@ label {
 ```
 
 ## Working with register
+* Angular form
 * Validation
 * Call Register API with HTTP Client
+
+Add angular form in module `app.module.ts`
+```
+import { FormsModule } from '@angular/forms';
+
+@NgModule({
+  declarations: [
+    ...
+  ],
+  imports: [
+    BrowserModule,
+    AppRoutingModule,
+    FormsModule,
+  ],
+  providers: [],
+  bootstrap: [AppComponent]
+})
+```
 
 ## Working with login
 * Validation
