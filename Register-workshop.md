@@ -343,14 +343,14 @@ export class ValidationErrorComponent {
 
 HTML
 ```
-<div *ngIf="control.errors && submitted">
-    <div>
-      <div *ngIf="control.errors?.['required']">{{messages['required']}}</div>
-      <div *ngIf="control.errors?.['minlength']">{{messages['minlength']}}</div>
-      <div *ngIf="control.errors?.['maxlength']">{{messages['maxlength']}}</div>
-      <div *ngIf="control.errors?.['email']">{{messages['email']}}</div>
-    </div>
+<div *ngIf="control?.errors && submitted">
+  <div>
+    <div *ngIf="control.errors?.['required']">{{messages['required']}}</div>
+    <div *ngIf="control.errors?.['minlength']">{{messages['minlength']}}</div>
+    <div *ngIf="control.errors?.['maxlength']">{{messages['maxlength']}}</div>
+    <div *ngIf="control.errors?.['email']">{{messages['email']}}</div>
   </div>
+</div>
 ```
 
 Try to use from Register template (HTML)
@@ -374,6 +374,9 @@ Try to use from Register template (HTML)
 ```
 
 ### Testing your application ?
+```
+$ng test
+```
 
 ### Call register api to create user information
 * Use HTTP client
