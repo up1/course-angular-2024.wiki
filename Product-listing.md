@@ -331,3 +331,22 @@ describe('ProductDetailComponent', () => {
 
 ```
 
+## Add star to product detail
+* Create shared/star component
+  * Show data
+  * Change data
+* User Input, Output and EventEmitter
+
+
+### Create shared/star component
+```
+$ng g component shared/star
+```
+
+### Edit HTML
+```
+```
+
+### Edit component class
+```
+```
