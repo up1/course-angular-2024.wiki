@@ -424,3 +424,8 @@ onRatingClicked(message: string) {
     </div>
 </div>
 ```
+
+## Try by yourself
+* Call data from [APIs](https://dummyjson.com/docs/products)
+  * Get all product
+  * Get product detail
