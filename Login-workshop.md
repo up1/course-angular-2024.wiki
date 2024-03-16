@@ -10,6 +10,9 @@
 
 ## Create login() function in `auth.service.ts`
 * Call API POST /login
+  * https://dummyjson.com/docs/auth
+    * user=kminchelle
+    * password=0lelplR
 
 ### Create login() function 
 ```
@@ -24,7 +27,7 @@ login(username: string, password: string): Observable<any> {
 
 ## Save JWT token in session storage in web browser
 * Create service
-* Working with session storage or local storage
+* Working with session storage or local storage in component
 
 ### Create Storage service
 ```
@@ -65,4 +68,49 @@ export class StorageService {
   }
 }
 
+```
+
+### Edit login component
+```
+import { Component } from '@angular/core';
+import { AuthService } from '../services/auth.service';
+import { StorageService } from '../services/storage.service';
+import { MatDialog } from '@angular/material/dialog';
+import { ErrorDialogComponent } from '../error-dialog/error-dialog.component';
+
+@Component({
+  selector: 'app-login',
+  templateUrl: './login.component.html',
+  styleUrl: './login.component.css'
+})
+export class LoginComponent {
+  form: any = {
+    username: null,
+    password: null
+  };
+
+  constructor(private authService: AuthService, private storageService: StorageService, private dialog: MatDialog) { }
+
+  onSubmit(): void {
+    const { username, password } = this.form;
+
+    this.authService.login(username, password).subscribe({
+      next: data => {
+        this.storageService.saveUser(data);
+        location.reload();
+      },
+      error: err => {
+        console.error(err);
+        this.dialog.open(ErrorDialogComponent, {
+          data: { message: 'Login failed: ' + err.message }
+        });
+      }
+    });
+  }
+}
+```
+
+### Try to test
+```
+$ng test
 ```
