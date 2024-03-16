@@ -260,7 +260,30 @@ Example of Test cases
 | so   | Username must be at least 3 characters     |
 | 12345678901234567899111    | Username must be at most 20 characters    |
 
+Edit HTML to validate form
+```
+<form>
+...
+#f="ngForm"
+(ngSubmit)="f.form.valid && onSubmit()"
 
+<input
+    id="username"
+    name="username"
+    required
+    minlength="3"
+    maxlength="20"
+    [(ngModel)]="form.username"
+    #username="ngModel"
+    [ngClass]="{ 'is-invalid': f.submitted && username.invalid }"
+  />
+
+#email="ngModel"
+[ngClass]="{ 'is-invalid': f.submitted && email.invalid }"
+
+#password="ngModel"
+[ngClass]="{ 'is-invalid': f.submitted && password.invalid }"
+```
 
 
 
