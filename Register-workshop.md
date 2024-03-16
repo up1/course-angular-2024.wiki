@@ -355,10 +355,22 @@ HTML
 
 Try to use from Register template (HTML)
 ```
-<app-validation-error class="invalid-feedback" [control]="username" [messages]="{ required: 'Username is required', minlength: 'Username must be at least 3 characters', maxlength: 'Username must be at most 20 characters' }" [submitted]="f.submitted"></app-validation-error>
+<app-validation-error class="invalid-feedback" 
+    [control]="username" 
+    [messages]="{ 
+      required: 'Username is required', 
+      minlength: 'Username must be at least 3 characters', 
+      maxlength: 'Username must be at most 20 characters' }" 
+    [submitted]="f.submitted">
+</app-validation-error>
 
-
-<app-validation-error class="invalid-feedback" [control]="email" [messages]="{ required: 'Email is required', email: 'Email must be a valid email address' }" [submitted]="f.submitted"></app-validation-error>
+<app-validation-error class="invalid-feedback" 
+  [control]="email" 
+  [messages]="{ 
+    required: 'Email is required', 
+    email: 'Email must be a valid email address' }" 
+  [submitted]="f.submitted">
+</app-validation-error>
 ```
 
 
