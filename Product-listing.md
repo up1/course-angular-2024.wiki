@@ -158,8 +158,7 @@ $ng g c product-detail
                 <div class='row'>
                     <div class='col-md-4'>5 Star Rating:</div>
                     <div class='col-md-8'>
-                        <!-- <pm-star [rating]='product.starRating'>
-              </pm-star> -->
+                        
                     </div>
                 </div>
             </div>
@@ -343,10 +342,85 @@ describe('ProductDetailComponent', () => {
 $ng g component shared/star
 ```
 
+### Add link of google font in `index.html`
+```
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+```
+
 ### Edit HTML
 ```
+<div class="crop"
+     [style.width.px]="cropWidth"
+     [title]="rating"
+     (click)='onClick()'>
+  <div style="width: 80px">
+    <span class="fa fa-star"></span>
+    <span class="fa fa-star"></span>
+    <span class="fa fa-star"></span>
+    <span class="fa fa-star"></span>
+    <span class="fa fa-star"></span>
+  </div>
+</div>
+```
+
+### Edit CSS
+```
+.crop {
+    overflow: hidden;
+}
+
+div {
+    cursor: pointer;
+}
 ```
 
 ### Edit component class
+* Input
+* Output and EventEmitter
 ```
+import {
+  Component,
+  EventEmitter,
+  Input,
+  OnChanges,
+  Output,
+} from '@angular/core';
+
+@Component({
+  selector: 'app-star',
+  templateUrl: './star.component.html',
+  styleUrl: './star.component.css',
+})
+export class StarComponent implements OnChanges {
+  @Input() rating = 0;
+  cropWidth = 80;
+  @Output() ratingClicked: EventEmitter<string> = new EventEmitter<string>();
+
+  ngOnChanges(): void {
+    this.cropWidth = (this.rating * 80) / 5;
+  }
+
+  onClick(): void {
+    this.ratingClicked.emit(`The rating ${this.rating} was clicked!`);
+  }
+}
+```
+
+## Update product detail component
+
+### Add new method to receive message from star component
+```
+onRatingClicked(message: string) {
+    console.log("Received rating clicked message: ", message);
+}
+```
+
+### In HTML, try to use star component
+```
+<div class='row'>
+    <div class='col-md-4'>5 Star Rating:</div>
+    <div class='col-md-8'>
+        <app-star [rating]='product.rating' (ratingClicked)='onRatingClicked($event)'></app-star>
+    </div>
+</div>
 ```
