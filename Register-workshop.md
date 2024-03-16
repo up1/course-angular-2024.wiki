@@ -527,5 +527,95 @@ Add `HttpClientModule` in app.module.ts
 })
 ```
 
+### Handle error from API
+* Failure case
+* Timeout
+
+Create Error Dialog component
+* use [Angular Material](https://material.angular.io/components/dialog/overview)
+
+```
+$ng add @angular/material
+```
+
+Add `MatDialogModule` to app.module.ts
+```
+import { MatDialogModule } from '@angular/material/dialog';
+
+imports: [
+    BrowserModule,
+    AppRoutingModule,
+    FormsModule,
+    HttpClientModule,
+    MatDialogModule
+  ],
+```
+
+Create Error dialog component
+```
+$ng g c error-dialog
+```
+
+Edit HTML file
+```
+<h2 mat-dialog-title>Error</h2>
+<div mat-dialog-content>
+  <p>{{data.message}}</p>
+</div>
+<div mat-dialog-actions align="center">
+  <button mat-button mat-dialog-close>Close</button>
+</div>
+```
+
+Edit component class
+```
+import { Component, Inject } from '@angular/core';
+import { MAT_DIALOG_DATA } from '@angular/material/dialog';
+
+@Component({
+  selector: 'app-error-dialog',
+  templateUrl: './error-dialog.component.html',
+  styleUrl: './error-dialog.component.css'
+})
+export class ErrorDialogComponent {
+  constructor(@Inject(MAT_DIALOG_DATA) public data: { message: string }) { }
+}
+```
+
+Try to test
+```
+$npm test
+```
+
+Fix test
+```
+import { MAT_DIALOG_DATA, MatDialogModule } from '@angular/material/dialog';
+import { InjectionToken } from '@angular/core';
+
+describe('ErrorDialogComponent', () => {
+  let component: ErrorDialogComponent;
+  let fixture: ComponentFixture<ErrorDialogComponent>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      declarations: [ErrorDialogComponent],
+      imports: [MatDialogModule],
+      providers: [
+        { provide: MAT_DIALOG_DATA, useValue: {} },
+        { provide: InjectionToken, useValue: {} }
+      ]
+    })
+    .compileComponents();
+    
+    fixture = TestBed.createComponent(ErrorDialogComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
+```
 
 
