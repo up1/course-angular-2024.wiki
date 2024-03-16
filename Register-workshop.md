@@ -381,6 +381,10 @@ $ng test
 $ng test --no-watch --no-progress --browsers=ChromeHeadless
 ```
 
+## Use others tools
+* Cypress
+* Playwright
+
 ### Call register api to create user information
 * Use HTTP client
   * Service and Dependency Injection
