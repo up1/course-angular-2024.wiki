@@ -1,8 +1,8 @@
 # Workshop with product listing and detail
 * Communication between components
   * [x] With Router
-  * [ ] Parent to Child via Input
-  * [ ] Child to Parent via Output and EventEmitter
+  * [x] Parent to Child via Input
+  * [x] Child to Parent via Output and EventEmitter
   * [ ] Shared Service
 * [Pipe](https://angular.io/guide/pipes) to transform data
 
