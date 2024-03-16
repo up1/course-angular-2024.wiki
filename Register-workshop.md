@@ -385,9 +385,147 @@ $ng test --no-watch --no-progress --browsers=ChromeHeadless
 * Cypress
 * Playwright
 
-### Call register api to create user information
+## Call register api to create user information
 * Use HTTP client
   * Service and Dependency Injection
   * Interceptor
   * Error handling
+
+### Create auth service
+```
+$ng g s services/auth
+```
+
+File auth.service.ts
+```
+import { Injectable } from '@angular/core';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class AuthService {
+
+  constructor() { }
+}
+```
+
+## Call Auth API with Http Client
+* https://dummyjson.com/docs/auth
+
+```
+import { HttpClient, HttpHeaders } from "@angular/common/http";
+import { Injectable } from "@angular/core";
+import { Observable } from "rxjs";
+
+const AUTH_API = "https://dummyjson.com";
+const httpOptions = {
+  headers: new HttpHeaders({ "Content-Type": "application/json" }),
+};
+
+@Injectable({
+  providedIn: "root",
+})
+export class AuthService {
+  constructor(private http: HttpClient) {}
+
+  register(username: string, email: string, password: string): Observable<any> {
+    return this.http.post(
+      AUTH_API + '/auth/signup',
+      {
+        username,
+        email,
+        password,
+      },
+      httpOptions
+    );
+  }
+}
+
+```
+
+Try to testing
+```
+$ng test
+```
+
+Fix your test :: add HtppClient provider
+```
+import { TestBed } from '@angular/core/testing';
+
+import { AuthService } from './auth.service';
+import { HttpClient } from '@angular/common/http';
+
+describe('AuthService', () => {
+  let service: AuthService;
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      providers: [
+        {
+          provide: HttpClient,
+          useValue: {
+            post: () => {},
+          },
+        },
+      ],
+    });
+    service = TestBed.inject(AuthService);
+  });
+
+  it('should be created', () => {
+    expect(service).toBeTruthy();
+  });
+});
+```
+
+### Call register() of service from register component
+* Subscribe
+```
+export class RegisterComponent {
+  form: any = {
+    username: null,
+    email: null,
+    password: null
+  };
+
+  constructor(private authService: AuthService) {}
+
+  onSubmit() {
+    const { username, email, password } = this.form;
+
+    console.log('Username:', username);
+    console.log('Email:', email);
+    console.log('Password:', password);
+
+    this.authService.register(username, email, password).subscribe({
+      next: data => {
+        console.log(data);
+      },
+      error: err => {
+        console.error(err);
+      }
+    });
+  }
+}
+```
+
+Add `HttpClientModule` in app.module.ts
+```
+@NgModule({
+  declarations: [
+    AppComponent,
+    ...
+  ],
+  imports: [
+    BrowserModule,
+    AppRoutingModule,
+    FormsModule,
+    HttpClientModule,
+  ],
+  providers: [],
+  bootstrap: [AppComponent]
+})
+```
+
+
 
