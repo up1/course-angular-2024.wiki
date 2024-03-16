@@ -273,10 +273,12 @@ export class ConvertToSpacesPipe implements PipeTransform {
   }
 
 }
+```
 
 ### Use in HTML of product detail
 * Lowercase
 * P-001 => P 001
+
 ```
 <div class='col-md-8'>{{product.productCode | lowercase | convertToSpaces: '-'}}</div>
 ```
