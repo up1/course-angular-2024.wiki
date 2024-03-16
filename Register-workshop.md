@@ -373,15 +373,11 @@ Try to use from Register template (HTML)
 </app-validation-error>
 ```
 
+### Testing your application ?
+
 ### Call register api to create user information
 * Use HTTP client
   * Service and Dependency Injection
   * Interceptor
   * Error handling
 
-
-
-## Working with login
-* Validation
-* Call Register API with HTTP Client
-* Save data in session storage
