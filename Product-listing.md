@@ -283,3 +283,51 @@ export class ConvertToSpacesPipe implements PipeTransform {
 <div class='col-md-8'>{{product.productCode | lowercase | convertToSpaces: '-'}}</div>
 ```
 
+### Try to test
+```
+$npm test
+```
+
+Fix test case
+```
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+
+import { ProductDetailComponent } from './product-detail.component';
+import { ActivatedRoute } from '@angular/router';
+import { ConvertToSpacesPipe } from '@app/shared/convert-to-spaces.pipe';
+
+describe('ProductDetailComponent', () => {
+  let component: ProductDetailComponent;
+  let fixture: ComponentFixture<ProductDetailComponent>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      declarations: [ProductDetailComponent, ConvertToSpacesPipe],
+      // add provider with ActivatedRoute
+      providers: [
+        {
+          provide: ActivatedRoute,
+          useValue: {
+            snapshot: {
+              paramMap: {
+                get: () => '1'
+              }
+            }
+          }
+        }
+      ]
+    })
+    .compileComponents();
+    
+    fixture = TestBed.createComponent(ProductDetailComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
+
+```
+
