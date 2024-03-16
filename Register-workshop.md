@@ -14,6 +14,7 @@ $ng g c login
 ```
 
 ## Manage routes
+* [Angular router](https://angular.io/guide/routing-overview)
 ```
 const routes: Routes = [
   { path: 'home', component: HomeComponent },
