@@ -124,10 +124,101 @@ $ng g c product-detail
 
 ### Edit HTML
 ```
+<p *ngIf="product">
+<div class='card product-card'>
+    <div class='card-header'>
+        {{product.name}}
+    </div>
+
+    <div class='card-body' *ngIf='product'>
+        <div class='row'>
+            <div class='col-md-8'>
+                <div class='row'>
+                    <div class='col-md-4'>Name:</div>
+                    <div class='col-md-8'>{{product.name}}</div>
+                </div>
+                <div class='row'>
+                    <div class='col-md-4'>Code:</div>
+                    <div class='col-md-8'>{{product.productCode | lowercase}}</div>
+                    <!-- <div class='col-md-8'>{{product.productCode | lowercase | convertToSpaces: '-'}}</div> -->
+                </div>
+                <div class='row'>
+                    <div class='col-md-4'>Description:</div>
+                    <div class='col-md-8'>{{product.description}}</div>
+                </div>
+                <div class='row'>
+                    <div class='col-md-4'>Availability:</div>
+                    <div class='col-md-8'>{{product.releaseDate}}</div>
+                </div>
+                <div class='row'>
+                    <div class='col-md-4'>Price:</div>
+                    <div class='col-md-8'>{{product.price|currency:'USD':'symbol'}}</div>
+                </div>
+                <div class='row'>
+                    <div class='col-md-4'>5 Star Rating:</div>
+                    <div class='col-md-8'>
+                        <!-- <pm-star [rating]='product.starRating'>
+              </pm-star> -->
+                    </div>
+                </div>
+            </div>
+
+            <div class='col-md-4'>
+                <img class='center-block img-responsive' [style.width.px]='200' [style.margin.px]='2'
+                    [src]='product.image' [title]='product.name'>
+            </div>
+        </div>
+    </div>
+
+    <div class='card-footer'>
+        <button class='btn btn-outline-secondary' style='width:80px' (click)='onBack()'>
+            <i class='fa fa-chevron-left'></i> Back
+        </button>
+    </div>
+</div>
 ```
 
 ### Edit Component class
 ```
+import { Component } from '@angular/core';
+import { Router } from '@angular/router';
+
+@Component({
+  selector: 'app-product-detail',
+  templateUrl: './product-detail.component.html',
+  styleUrl: './product-detail.component.css'
+})
+export class ProductDetailComponent {
+
+  constructor(private router: Router) { }
+
+  product= {
+    id: 1,
+    productCode: 'P-001',
+    name: 'Phone XL',
+    price: 799,
+    brand: 'Apple',
+    releaseDate: 'March 19, 2023',
+    description: 'A large phone with one of the best screens',
+    sku: 'N/A',
+    image: 'https://via.placeholder.com/150',
+    images: [
+      {
+        url: 'https://via.placeholder.com/150',
+        description: 'Phone XL'
+      },
+      {
+        url: 'https://via.placeholder.com/150',
+        description: 'Phone XL'
+      }
+    ]
+  };
+
+  onBack() {
+    this.router.navigate(['/products']);
+  }
+
+}
 ```
 
 ### Add router to `/products/:id` in file `app-routing.module.ts`
