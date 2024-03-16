@@ -180,17 +180,17 @@ $ng g c product-detail
 
 ### Edit Component class
 ```
-import { Component } from '@angular/core';
-import { Router } from '@angular/router';
+import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
   selector: 'app-product-detail',
   templateUrl: './product-detail.component.html',
   styleUrl: './product-detail.component.css'
 })
-export class ProductDetailComponent {
+export class ProductDetailComponent implements OnInit {
 
-  constructor(private router: Router) { }
+  constructor(private router: Router, private route: ActivatedRoute,) { }
 
   product= {
     id: 1,
@@ -214,6 +214,18 @@ export class ProductDetailComponent {
     ]
   };
 
+  ngOnInit(): void {
+    const id = Number(this.route.snapshot.paramMap.get('id'));
+    console.log('Product ID:', id);
+    if (id) {
+      this.getProduct(id);
+    }
+  }
+
+  getProduct(id: number): void {
+    // TODO :: Call the API to get the product details
+  }
+
   onBack() {
     this.router.navigate(['/products']);
   }
@@ -229,6 +241,11 @@ const routes: Routes = [
   { path: 'products/:id', component: ProductDetailComponent },
   ...
 ];
+```
+
+### Testing
+```
+$npm test
 ```
 
 
