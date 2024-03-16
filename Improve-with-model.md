@@ -35,3 +35,21 @@ import { UserForm } from '@app/models/user-form';
 
 form: UserForm = new UserForm();
 ```
+
+Edit Auth Service
+```
+export class AuthService {
+  constructor(private http: HttpClient) {}
+
+  register(userForm: UserForm): Observable<any> {
+    return this.http.post(
+      environment.AUTH_API + '/auth/signup',
+      {
+        username: userForm.username,
+        email: userForm.email,
+        password: userForm.password,
+      },
+      httpOptions
+    );
+  }
+```
