@@ -285,7 +285,37 @@ Edit HTML to validate form
 [ngClass]="{ 'is-invalid': f.submitted && password.invalid }"
 ```
 
+### Show error message in HTML
+Username
+```
+@if (username.errors && f.submitted) {
+  <div class="invalid-feedback">
+    @if (username.errors['required']) {
+    <div>Username is required</div>
+    }
+    @if (username.errors['minlength']) {
+    <div>Username must be at least 3 characters</div>
+    }
+    @if (username.errors['maxlength']) {
+    <div>Username must be at most 20 characters</div>
+    }
+  </div>
+}
+```
 
+Email
+```
+@if (email.errors && f.submitted) {
+  <div class="invalid-feedback">
+    @if (email.errors['required']) {
+    <div>Email is required</div>
+    }
+    @if (email.errors['email']) {
+    <div>Email must be a valid email address</div>
+    }
+  </div>
+}
+```
 
 ## Working with login
 * Validation
