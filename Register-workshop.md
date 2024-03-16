@@ -317,6 +317,52 @@ Email
 }
 ```
 
+## Refactor to validator component to show error message
+* Easy to maintain
+
+```
+$ng g c validation-error
+```
+Component class
+```
+import { Component, Input } from '@angular/core';
+import { NgModel } from '@angular/forms';
+
+@Component({
+  selector: 'app-validation-error',
+  templateUrl: './validation-error.component.html',
+  styleUrl: './validation-error.component.css'
+})
+export class ValidationErrorComponent {
+  @Input() control!: NgModel;
+  @Input() messages: { [key: string]: string } = {};
+  @Input() submitted: boolean = false;
+}
+
+```
+
+HTML
+```
+<div *ngIf="control.errors && submitted">
+    <div>
+      <div *ngIf="control.errors?.['required']">{{messages['required']}}</div>
+      <div *ngIf="control.errors?.['minlength']">{{messages['minlength']}}</div>
+      <div *ngIf="control.errors?.['maxlength']">{{messages['maxlength']}}</div>
+      <div *ngIf="control.errors?.['email']">{{messages['email']}}</div>
+    </div>
+  </div>
+```
+
+Try to use from Register template (HTML)
+```
+<app-validation-error class="invalid-feedback" [control]="username" [messages]="{ required: 'Username is required', minlength: 'Username must be at least 3 characters', maxlength: 'Username must be at most 20 characters' }" [submitted]="f.submitted"></app-validation-error>
+
+
+<app-validation-error class="invalid-feedback" [control]="email" [messages]="{ required: 'Email is required', email: 'Email must be a valid email address' }" [submitted]="f.submitted"></app-validation-error>
+```
+
+
+
 ## Working with login
 * Validation
 * Call Register API with HTTP Client
