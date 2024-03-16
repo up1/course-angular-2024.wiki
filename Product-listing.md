@@ -4,6 +4,7 @@
   * [ ] Parent to Child via Input
   * [ ] Child to Parent via Output and EventEmitter
   * [ ] Shared Service
+* [Pipe](https://angular.io/guide/pipes) to transform data
 
 
 ## Create product listing component
@@ -248,4 +249,35 @@ const routes: Routes = [
 $npm test
 ```
 
+## Working with pipe
+* Build-in pipe
+* Custom pipe
+
+### Create new pipe
+* Convert `-` to space bar
+```
+$ng g pipe shared/convert-to-spaces 
+```
+
+### Edit file `convert-to-spaces.pipe.ts`
+```
+import { Pipe, PipeTransform } from '@angular/core';
+
+@Pipe({
+  name: 'convertToSpaces'
+})
+export class ConvertToSpacesPipe implements PipeTransform {
+
+  transform(value: string, character: string): string {
+    return value.replace(character, ' ');
+  }
+
+}
+
+### Use in HTML of product detail
+* Lowercase
+* P-001 => P 001
+```
+<div class='col-md-8'>{{product.productCode | lowercase | convertToSpaces: '-'}}</div>
+```
 
