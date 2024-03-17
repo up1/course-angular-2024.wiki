@@ -38,10 +38,12 @@ $ng generate component shared/star --module shared
 $ng generate component shared/validation-error  --module shared
 ``
 
-### Services and Models
+### Services, Models and Environments
 ```
 $ng g s services/auth
 $ng g s services/storage
 
 $ng g class models/user-form
+
+$ng g environments
 ```
