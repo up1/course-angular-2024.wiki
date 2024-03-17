@@ -9,4 +9,5 @@
 * [Use guard in router](Use-guard)
 * [Improve login flow](Update-login-flow)
 * [Product listing and detail](Product-listing)
-* [Migrate to standalone component !!](Migrate-standalone-component)
+* [Migrate to multi-modules + Layzy loading](Migrate-multi-modules)
+* [Migrate to standalone component](Migrate-standalone-component)
