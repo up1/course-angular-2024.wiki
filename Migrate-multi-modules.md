@@ -2,7 +2,7 @@
 
 ## Create project
 ```
-$ng new demo-auth-multi-module
+$ng new demo-auth-multi-module --no-standalone
 ```
 
 ## Create modules into app module
