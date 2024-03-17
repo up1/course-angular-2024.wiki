@@ -16,8 +16,9 @@ $ng generate module shared --route shared --module app.module
 ### App module
 ```
 $ng generate component home
-$ng generate component register
-$ng generate component login
+
+$ng generate component --flat auth/login
+$ng generate component --flat auth/register
 ``
 
 ### Products module
