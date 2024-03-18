@@ -4,7 +4,7 @@
   * NgRx Store
   * Angular Signal
 
-## Component State
+## 1. Component State
 
 ### Component 1
 ```
@@ -66,7 +66,7 @@ export class AppChildComponent {
 }
 ```
 
-## Services and RxJS
+## 2. Services and RxJS
 
 ### Create Data service
 ```
