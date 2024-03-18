@@ -11,4 +11,4 @@
 * [Product listing and detail](Product-listing)
 * [Migrate to multi-modules + Lazy loading](Migrate-multi-modules)
 * [Migrate to standalone component](Migrate-standalone-component)
-* [Manage state in you app](Manage-state)
+* [Manage state in your app](Manage-state)
