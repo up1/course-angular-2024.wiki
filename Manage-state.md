@@ -264,3 +264,10 @@ export class AppChildComponent {
 * Unidirectional data flow
 * Centralized store
 
+### Install NgRx
+```
+$ng add @ngrx/store@latest
+```
+
+
+
