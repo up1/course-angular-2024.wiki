@@ -260,7 +260,7 @@ export class AppChildComponent {
 }
 ```
 
-
 ## 4. NgRx Store
-
+* Unidirectional data flow
+* Centralized store
 
