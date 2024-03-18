@@ -68,6 +68,116 @@ export class AppChildComponent {
 
 ## Services and RxJS
 
+### Create Data service
+```
+$ng g service data
+```
+Edit file data.service.ts
+```
+import { Injectable } from '@angular/core';
+import { BehaviorSubject } from 'rxjs';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class DataService {
+
+  private messageSubject = new BehaviorSubject<string[]>([]);
+  messages$ = this.messageSubject.asObservable();
+
+  addNewMessage(newMessage: string) {
+    this.messageSubject.next([...this.messageSubject.value, newMessage]);
+  }
+}
+
+```
+
+### Create parent component
+* Get data from data service
+
+```
+import { Component } from '@angular/core';
+import { DataService } from '../data.service';
+import { CommonModule, NgFor } from '@angular/common';
+
+@Component({
+  selector: 'app-parent',
+  standalone: true,
+  imports: [CommonModule, NgFor],
+  template: `
+    <div *ngFor="let m of messages">
+      <li>{{ m }}</li>
+    </div>
+  `,
+})
+export class ParentComponent {
+  messages: string[] = [];
+  constructor(private dataService: DataService) {
+    this.dataService.messages$.subscribe((newMessage) => {
+      this.messages = newMessage;
+    });
+  }
+}
+```
+
+### Create child component
+* Add new data
+
+```
+import { CommonModule, NgFor } from "@angular/common";
+import { Component, EventEmitter, Input, Output } from "@angular/core";
+import { DataService } from "../data.service";
+
+@Component({
+  selector: "app-child",
+  standalone: true,
+  imports: [CommonModule, NgFor],
+  template: `
+    <input type="text" #data />
+    <button (click)="addNewMessage(data.value); data.value = ''">Update</button>
+  `,
+})
+export class AppChildComponent {
+  constructor(private dataService: DataService) {}
+  
+  addNewMessage(newMessage: string) {
+    this.dataService.addNewMessage(newMessage);
+  }
+}
+```
+
+### Update app component
+```
+import { Component } from "@angular/core";
+import { RouterLink, RouterOutlet } from "@angular/router";
+
+@Component({
+  selector: "app-root",
+  standalone: true,
+  imports: [RouterOutlet, RouterLink],
+  template: `
+    <div>
+      <a [routerLink]="['/parent']">Parent</a> | <a [routerLink]="['/child']">Child</a>
+    </div>
+    <router-outlet></router-outlet>
+  `,
+})
+export class AppComponent {
+}
+```
+
+### Update app router
+```
+import { Routes } from '@angular/router';
+import { AppChildComponent } from './child/child.component';
+import { ParentComponent } from './parent/parent.component';
+
+export const routes: Routes = [
+    { path: 'parent', component: ParentComponent },
+    { path: 'child', component: AppChildComponent },
+];
+```
+
 
 ## NgRx Store
 
