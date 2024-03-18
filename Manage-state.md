@@ -177,9 +177,90 @@ export const routes: Routes = [
     { path: 'child', component: AppChildComponent },
 ];
 ```
+## 3. Angular Signal
+
+### Create data service with signal
+```
+import { Injectable, signal } from '@angular/core';
+import { Data } from './data';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class DataService {
+
+  data = signal<Data>({
+    messages: []
+  });
+
+  addNewMessage(newMessage: string) {
+    this.data.update((d) => {
+      d.messages.push(newMessage);
+      return d;
+    });
+  }
+}
+```
+
+### Create data model class
+```
+export class Data {
+    messages: string[] = [];
+}
+```
+
+### Create parent component
+* Get data from data service
+```
+import { Component } from '@angular/core';
+import { DataService } from '../data.service';
+import { CommonModule, NgFor } from '@angular/common';
+
+@Component({
+  selector: 'app-parent',
+  standalone: true,
+  imports: [CommonModule, NgFor],
+  template: `
+    <div *ngFor="let m of messages">
+      <li>{{ m }}</li>
+    </div>
+  `,
+})
+export class ParentComponent {
+  messages: string[] = [];
+  constructor(private dataService: DataService) {
+    this.messages = this.dataService.data().messages;
+  }
+}
+```
+
+### Create child component
+* Add new data
+
+```
+import { CommonModule, NgFor } from "@angular/common";
+import { Component, EventEmitter, Input, Output } from "@angular/core";
+import { DataService } from "../data.service";
+
+@Component({
+  selector: "app-child",
+  standalone: true,
+  imports: [CommonModule, NgFor],
+  template: `
+    <input type="text" #data />
+    <button (click)="addNewMessage(data.value); data.value = ''">Update</button>
+  `,
+})
+export class AppChildComponent {
+  constructor(private dataService: DataService) {}
+  
+  addNewMessage(newMessage: string) {
+    this.dataService.addNewMessage(newMessage);
+  }
+}
+```
 
 
-## NgRx Store
+## 4. NgRx Store
 
 
-## Angular Signal
