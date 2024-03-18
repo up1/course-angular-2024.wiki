@@ -1,8 +1,8 @@
 # Manage state in your app
   * Component State
   * Services and RxJS
-  * NgRx Store
-  * Angular Signal
+  * [Angular Signal](https://angular.io/guide/signals)
+  * [NgRx Store](https://ngrx.io/)
 
 ## 1. Component State
 
