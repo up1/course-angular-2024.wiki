@@ -24,6 +24,13 @@ const routes: Routes = [
 ];
 ```
 
+
+
+## Edit HTML of app compoennt
+```
+<router-outlet></router-outlet>
+```
+
 ## Create register form
 HTML
 ```
