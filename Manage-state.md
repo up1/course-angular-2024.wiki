@@ -137,7 +137,7 @@ import { DataService } from "../data.service";
     <button (click)="addNewMessage(data.value); data.value = ''">Update</button>
   `,
 })
-export class AppChildComponent {
+export class ChildComponent {
   constructor(private dataService: DataService) {}
   
   addNewMessage(newMessage: string) {
